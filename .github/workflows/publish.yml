@@ -2,30 +2,53 @@ name: Publish FalconOS App Releases
 on:
   push:
     branches: [main]
-    paths: ['apps/**', 'site/native/**', 'tools/build_packages.py', '.github/workflows/publish.yml']
+    paths: ['apps/**', 'site/native/**', 'tools/**', 'tests/**', '.github/workflows/publish.yml']
   pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: marketplace-publisher
   cancel-in-progress: false
 jobs:
-  build-and-publish:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Package and validate
+        with:
+          persist-credentials: false
+      - name: Generate reviewed catalog and test
         run: |
+          set -euo pipefail
+          python3 tools/sync_native.py
           python3 tools/build_packages.py --all --output dist
           python3 -m unittest discover -s tests -v
+          python3 tests/test_native_catalog.py
       - uses: actions/upload-artifact@v4
         with:
           name: FalconOS-app-packages
-          path: dist/*
-      - name: Publish new, immutable Releases
-        if: github.event_name != 'pull_request'
+          path: |
+            dist/*
+            site/native/catalog.fcat
+  publish:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify reviewed main and generate exact native catalog
+        run: |
+          set -euo pipefail
+          python3 tools/sync_native.py
+          python3 tools/build_packages.py --all --output dist
+          python3 -m unittest discover -s tests -v
+          python3 tests/test_native_catalog.py
+      - name: Publish immutable release assets and native catalog
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -38,10 +61,21 @@ jobs:
           PY
           while IFS=$'\t' read -r tag file name; do
             if gh release view "$tag" >/dev/null 2>&1; then
-              echo "Release exists: $tag"
-              continue
+              mkdir -p dist/existing
+              gh release download "$tag" --pattern "$file" --dir dist/existing --clobber
+              cmp "dist/$file" "dist/existing/$file"
+              echo "Verified immutable release: $tag"
+            else
+              gh release create "$tag" "dist/$file" "dist/$file.sha256" \
+                --title "$name" --target "$(git rev-parse HEAD)" --latest=false \
+                --notes "Reviewed FAPP/1 release $tag. SHA-256 sidecar included."
             fi
-            gh release create "$tag" "dist/$file" "dist/$file.sha256" \
-              --title "$name" --latest=false \
-              --notes "FAPP/1 release $tag. See reviewed app source in apps/."
           done < dist/releases.tsv
+          git config user.name "FalconOS Marketplace"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/native
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified native package catalogue"
+            git push origin HEAD:main
+          fi
+          echo "Native Discover catalogue published from reviewed main"
