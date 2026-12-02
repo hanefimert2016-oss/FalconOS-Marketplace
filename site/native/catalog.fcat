@@ -1,14 +1,14 @@
 FCAT/1
-CAT|hello-world|1.0.0|Hello World|eb045bbfa6feed47ff21adbca4af4af256fcc744c7799f1e21f56461dbe743ad|hello-world-v1.0.0.app.pkg
-CAT|system-info|1.0.0|System Info|85b8cff9dbdffb366fe260d34afa1220b8bd775f85d1845cdaf61824a15df451|system-info-v1.0.0.app.pkg
-CAT|falcon-test|1.0.0|FalconOS Test App|3632621e40b5c8c219e6381f163fa0673711a2539ba7c2e360d9be235765c06f|falcon-test-v1.0.0.app.pkg
-CAT|iso-studio|1.0.0|ISO Studio|65e2e85786df6e741f3d8f57d1d1453fd24e5a572c85eea099c03d86de455dcb|iso-studio-v1.0.0.app.pkg
-CAT|storage-center|1.0.0|Storage Center|26daa74d89acf79f150c4f2d2f1b41158d5caad959bc4b5db31e94bee6643f2e|storage-center-v1.0.0.app.pkg
-CAT|theme-creator|1.0.0|Theme Creator|f5d55a8192e842b0f73de0596459f111ead86a5aeac9c59a08d0f06121163c79|theme-creator-v1.0.0.app.pkg
-CAT|codedium-studio|1.0.0|Codedium Studio|ee9943c403c2e77440311fd573575831d1b03a7bbe88cd7d401991561b216061|codedium-studio-v1.0.0.app.pkg
-CAT|device-doctor|1.0.0|Device Doctor|95b1c86b42abb75a2061ed5819825bbec8794b3bf252522109890b9cb667543f|device-doctor-v1.0.0.app.pkg
 CAT|calendar-desk|1.0.0|Calendar Desk|2735a502e2cc9a02f3a798b11d5f7cde626802df743644594d8a75dd56fb508b|calendar-desk-v1.0.0.app.pkg
 CAT|code-lab|1.0.0|Code Lab|00499c29923b9bb99bfa619b8671f8f85b7c07a95d57432c7b359cf79882dbfd|code-lab-v1.0.0.app.pkg
-CAT|workspace-hub|1.0.0|Workspace Hub|7658ec43b6afaa59ac87b4df7f9e43d6b2f14567eebd8670e259ef0b8abe670b|workspace-hub-v1.0.0.app.pkg
+CAT|codedium-studio|1.0.0|Codedium Studio|ee9943c403c2e77440311fd573575831d1b03a7bbe88cd7d401991561b216061|codedium-studio-v1.0.0.app.pkg
 CAT|design-studio|1.0.0|Design Studio|3ccaa94afa977e496af83a0887df992380fefa55a1c5c2505f81d881171c08ff|design-studio-v1.0.0.app.pkg
+CAT|device-doctor|1.0.0|Device Doctor|95b1c86b42abb75a2061ed5819825bbec8794b3bf252522109890b9cb667543f|device-doctor-v1.0.0.app.pkg
+CAT|falcon-test|1.0.0|FalconOS Test App|3632621e40b5c8c219e6381f163fa0673711a2539ba7c2e360d9be235765c06f|falcon-test-v1.0.0.app.pkg
+CAT|hello-world|1.0.0|Hello World|eb045bbfa6feed47ff21adbca4af4af256fcc744c7799f1e21f56461dbe743ad|hello-world-v1.0.0.app.pkg
+CAT|iso-studio|1.0.0|ISO Studio|65e2e85786df6e741f3d8f57d1d1453fd24e5a572c85eea099c03d86de455dcb|iso-studio-v1.0.0.app.pkg
+CAT|storage-center|1.0.0|Storage Center|26daa74d89acf79f150c4f2d2f1b41158d5caad959bc4b5db31e94bee6643f2e|storage-center-v1.0.0.app.pkg
+CAT|system-info|1.0.0|System Info|85b8cff9dbdffb366fe260d34afa1220b8bd775f85d1845cdaf61824a15df451|system-info-v1.0.0.app.pkg
 CAT|system-updater|1.0.0|System Updater|afbd751d4a15b117282fc92b1dccc9d5b750abeacae38b4e35efc07280757fd4|system-updater-v1.0.0.app.pkg
+CAT|theme-creator|1.0.0|Theme Creator|f5d55a8192e842b0f73de0596459f111ead86a5aeac9c59a08d0f06121163c79|theme-creator-v1.0.0.app.pkg
+CAT|workspace-hub|1.0.0|Workspace Hub|7658ec43b6afaa59ac87b4df7f9e43d6b2f14567eebd8670e259ef0b8abe670b|workspace-hub-v1.0.0.app.pkg
