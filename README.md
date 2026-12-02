@@ -13,7 +13,7 @@ Each *version* receives its own immutable GitHub Release, tagged `app-<id>-v<ver
 2. Submit the app's source via a Pull Request to this repository.
 3. Review and merge the PR to the `main` branch.
 4. GitHub Actions validates, builds and publishes a release asset for each newly tagged version.
-5. QEMU FalconOS can download packages through the companion host bridge and verify SHA-256.
+5. GitHub Actions regenerates the immutable native package snapshot and commits `site/native/catalog.fcat` on `main`. Build27 and later enable native certificate-validated HTTPS and SHA-256 on real Wi-Fi; earlier builds may require a VM bridge.
 
 To update an app, increment `version` in the manifest. Existing releases are never replaced.
 
@@ -35,8 +35,17 @@ The browser IDE source lives in `site/index.html`. It can validate, preview, imp
 ## Enable the website once
 The `Publish Codedium + Marketplace website` workflow saves the static website as an Actions artifact even when Pages is disabled. To serve it publicly, the **repository owner** must open **Settings → Pages → Build and deployment** and select **GitHub Actions** as the source. Re-run the workflow after enabling it. A successful preview-artifact workflow run alone does not mean the public Pages URL is live.
 
-The marketplace web UI lists published GitHub Release assets and exposes each asset's `.sha256` sidecar. Users must verify downloaded files; a checksum is **not** a publisher identity signature. A full guest-local network stack is not currently available. The experimental `feature/marketplace-codedium` FalconOS branch uses a QEMU serial-to-host HTTPS bridge, not direct guest HTTPS.
+The marketplace web UI lists published GitHub Release assets and exposes each asset's `.sha256` sidecar. Users must verify downloaded files; a checksum is **not** a publisher identity signature. Build26 demonstrated native Wi-Fi and HTTPS on physical hardware; Build27 enables the native catalog. The experimental `feature/marketplace-codedium` FalconOS branch uses a QEMU serial-to-host HTTPS bridge, not direct guest HTTPS.
 
 ## AeroFlow V2 verified app collection (October 2026)
 
 The native FAPP/1 collection now includes **Device Doctor**, **Calendar Desk**, **Code Lab**, **Workspace Hub**, and **Design Studio**. They use the already available native FalconOS APIs through four intentionally permission-limited GUI buttons. These are lightweight sandbox-policy scripts, **not Linux/Windows native binaries**. See source under `apps/<id>` and the exact SHA-256-checked package snapshot under `site/native/`. Install with FalconOS Discover while the Marketplace HTTPS bridge is active.
+
+## Native Discover and exported packages
+
+1. Export a valid .app.pkg in Codedium. It remains inert until explicitly installed or run.
+2. On a development computer in your fork, run `python3 tools/import_fapp.py path/to/your.app.pkg` (add `--update` for an existing ID with a newer version).
+3. Run `python3 tools/sync_native.py` and the tests. Review the generated source, commit and submit a PR. The publisher releases reviewed bytes and refreshes native Discover after merge.
+4. F5 in Discover retrieves the current native catalog. Install/update validates SHA-256 and FAPP/1 structure.
+5. No GitHub tokens are embedded in the OS. Direct authenticated guest uploads are not yet implemented; contributions use a reviewed PR.
+6. Updater reads the separate updates branch. Physical OS boot-media replacement is not implemented; FAPP scripts do not gain unrestricted administrator access.
