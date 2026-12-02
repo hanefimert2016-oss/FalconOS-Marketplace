@@ -1,0 +1,5 @@
+# Native update publication
+
+The old 2.0.2-only rebuild workflow is replaced by explicit manual promotion of an already-tested FalconOS ISO. No push-triggered publication. Supply a successful upstream UEFI ISO Builder run ID and the exact embedded kernel version. The workflow verifies the source repository, branch, success, build metadata, ISO9660 header and SHA-256 against the upstream CI artifact. It refuses release byte replacement and channel downgrades. The existing beta feed remains unchanged until explicitly promoted.
+
+For cross-repository Actions access, a read-only FALCON_CI_READ_TOKEN secret may be required; the current token is attempted otherwise. If GitHub requires a default-branch workflow for dispatch, the repository owner must explicitly merge the workflow there. No secret was created, no workflow dispatched, no release published by this source change. This SHA-256 feed is TLS-authenticated, not an independent publisher signature, and native Build42 downloads the ISO to FalconFS rather than applying a live disk update.
