@@ -14,8 +14,8 @@ def sync(root=ROOT):
     packages = []
     for directory in dirs:
         info, raw = build_app(directory)
-        if len(raw) > 4095:
-            raise ValueError("Native FAPP payload exceeds 4095 bytes")
+        if len(raw) > 8191:
+            raise ValueError("Native FAPP payload exceeds 8191 bytes")
         filename = f"{info['id']}-v{info['version']}.app.pkg"
         digest = hashlib.sha256(raw).hexdigest()
         if "|" in info["name"]:

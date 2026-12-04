@@ -9,7 +9,7 @@ from build_packages import ROOT, ID_RE, build_app
 
 def import_package(package, root=ROOT, replace=False):
     raw = Path(package).read_bytes()
-    if not 70 <= len(raw) <= 4095:
+    if not 70 <= len(raw) <= 8191:
         raise ValueError("Invalid FAPP package size")
     header, sep, script = raw.decode("ascii").partition("\n\n")
     rows = header.split("\n")
