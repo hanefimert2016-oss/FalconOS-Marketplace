@@ -14,7 +14,7 @@ class PackageTests(unittest.TestCase):
             if d.is_dir():
                 info, raw = packager.build_app(d)
                 self.assertTrue(raw.startswith(b"FAPP/1\n"))
-                self.assertLessEqual(len(raw), 4096)
+                self.assertLessEqual(len(raw), 8191)
                 self.assertEqual(info["id"], d.name)
     def test_unsafe_commands_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -59,3 +59,15 @@ class ExtraValidationTests(unittest.TestCase):
             td, directory = self.temporary_app("1.0.0", source)
             with td, self.subTest(source=repr(source)), self.assertRaises(ValueError):
                 packager.build_app(directory)
+
+    def test_sdk14_native_policy(self):
+        src="let n 0\n#ui:input=Project|project\n#ui:canvas=Diagram\n#ui:draw=rect|10|10|80|40|teal\n#ui:button=Count|textlen n project\n"
+        td,d=self.temporary_app("1.4.0",src+"# padding\n"*500)
+        with td:
+            _,raw=packager.build_app(d)
+            self.assertGreater(len(raw),4095)
+            self.assertLessEqual(len(raw),8191)
+        for bad in ["#ui:input=Duplicate|project\n","#ui:draw=rect|90|90|20|20|teal\n","textshow @project\n","repeat 2 reboot\n","# padding\n"*900]:
+            td,d=self.temporary_app("1.4.0",src+bad)
+            with td,self.assertRaises(ValueError):
+                packager.build_app(d)
