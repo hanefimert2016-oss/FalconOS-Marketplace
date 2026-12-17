@@ -1,0 +1,8 @@
+FAPP/1
+id=slipstream
+name=Slipstream
+version=1.0.0
+summary=Godot 4.7 resource package
+
+#godot-pck-v1 slipstream 604676544 27033d90de171242832bd2a8b0739094b8a6bf306cca733c8e12e566efc6772d
+echo Requires the Godot 4.7 runtime for FalconOS.
